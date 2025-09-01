@@ -64,6 +64,35 @@
             animation: bounce 2s infinite;
         }
 
+        /* iOS Install Instructions */
+        .ios-install-prompt {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: #007AFF;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            font-weight: 600;
+            z-index: 1000;
+            display: none;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .ios-install-prompt .close-btn {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
         @keyframes bounce {
             0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
             40% { transform: translateY(-10px); }
@@ -555,6 +584,15 @@
         📱 Instalar App
     </div>
 
+    <!-- iOS Install Instructions -->
+    <div id="ios-install-prompt" class="ios-install-prompt">
+        <button class="close-btn" onclick="hideIOSPrompt()">×</button>
+        <div style="margin-bottom: 8px;"><strong>📱 Instalar no iPhone:</strong></div>
+        <div>1. Toque no botão <strong>Compartilhar</strong> 📤</div>
+        <div>2. Role para baixo e toque <strong>"Adicionar à Tela de Início"</strong> ➕</div>
+        <div>3. Toque <strong>"Adicionar"</strong> ✅</div>
+    </div>
+
     <div class="container">
         <div class="header">
             <h1>📖 Bíblia Sagrada</h1>
@@ -684,7 +722,26 @@ Use apenas 3 letras + capítulo:versículo para criar links!"
     </div>
 
     <script>
-        // PWA Installation
+        // Detect iOS and show appropriate install prompt
+        function detectDevice() {
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            const isStandalone = window.navigator.standalone === true;
+            
+            if (isIOS && !isStandalone) {
+                // Show iOS install instructions after 3 seconds
+                setTimeout(() => {
+                    document.getElementById('ios-install-prompt').style.display = 'block';
+                }, 3000);
+            }
+        }
+
+        // Hide iOS prompt
+        function hideIOSPrompt() {
+            document.getElementById('ios-install-prompt').style.display = 'none';
+            localStorage.setItem('iosPromptDismissed', 'true');
+        }
+
+        // PWA Installation for Android/Desktop
         let deferredPrompt;
         const installButton = document.getElementById('install-prompt');
 
@@ -1001,6 +1058,7 @@ Use apenas 3 letras + capítulo:versículo para criar links!"
             loadNotesFromStorage();
             generateReadingPlanUI();
             loadReadingProgress();
+            detectDevice();
         }
 
         // Populate book dropdown
@@ -1510,5 +1568,5 @@ Use apenas 3 letras + capítulo:versículo para criar links!"
         // Initialize on load
         window.onload = init;
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97858fa353d4f46b',t:'MTc1NjczODAyOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9785f0b2732ec93d',t:'MTc1Njc0MjAwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
